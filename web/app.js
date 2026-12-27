@@ -79,7 +79,7 @@ async function openChat(){
       return;
     }
     if(!id||id!==r.id)return;
-    if(r.event==='start'){set('turns',r.turns+' turns');eventLine('worker started')}
+    if(r.event==='start'){set('turns',r.turns+(r.turns===1?' turn':' turns'));eventLine('worker started')}
     if(r.event==='delta'){
       if(r.seq!==seq+1){finish('sequence gap');return}
       if(!seq)set('first',Math.round(performance.now()-start)+' ms');
