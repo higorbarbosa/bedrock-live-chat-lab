@@ -98,7 +98,7 @@ def worker(e,context):
             if active():emit(r['output']['message']['content'][0]['text'])
         else:
             if mode=='guarded':
-                args['guardrailConfig']=dict(guardrailIdentifier=env['GUARD'],guardrailVersion='DRAFT',streamProcessingMode='SYNCHRONOUS')
+                args['guardrailConfig']=dict(guardrailIdentifier=env['GUARD'],guardrailVersion='DRAFT',streamProcessingMode='sync')
             stream=runtime.converse_stream(**args)['stream']
             buf=''
             last=elapsed()
