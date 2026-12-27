@@ -26,7 +26,7 @@ if cmd in ('status','create','delete','verify'):
     for x in items:print(x['LogicalResourceId'].ljust(22),x['ResourceStatus'])
     print(len(items),'resources')
     sys.exit()
-if s['StackStatus']!='CREATE_COMPLETE':sys.exit('Inspect CloudFormation events')
+if s['StackStatus'] not in ('CREATE_COMPLETE','UPDATE_COMPLETE'):sys.exit('Inspect CloudFormation events')
 d.update({x['OutputKey']:x['OutputValue'] for x in s['Outputs']})
 if cmd=='user':
     c=session.client('cognito-idp')

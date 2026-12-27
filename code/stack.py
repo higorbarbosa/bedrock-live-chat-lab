@@ -34,7 +34,7 @@ def template(n):
              IdentitySource=['$request.header.Authorization'],JwtConfiguration=dict(Audience=[app],
              Issuer=sub('https://cognito-idp.us-east-1.amazonaws.com/@{Pool}')))
     common=[allow(['dynamodb:GetItem','dynamodb:PutItem','dynamodb:UpdateItem','dynamodb:DeleteItem'],attr('Data')),
-            allow('execute-api:ManageConnections',sub('arn:aws:execute-api:us-east-1:@{AWS::AccountId}:@{Socket}/lab/POST/@connections/*')),
+            allow('execute-api:ManageConnections',sub('arn:aws:execute-api:us-east-1:@{AWS::AccountId}:@{Socket}/lab/POST/*')),
             allow(['xray:PutTraceSegments','xray:PutTelemetryRecords'],'*')]
     def function(k,extra,env,timeout):
         logs=k+'Logs'
