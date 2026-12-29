@@ -8,11 +8,13 @@ Neste lab, a resposta percorre dois trechos. O Amazon Bedrock entrega partes do 
 
 **Intermediário · 30–45 min · us-east-1**
 
-## O caso de uso
+## Conhecendo o Wayline
 
-Imagine que você trabalha em um site de viagens. Um cliente pede um roteiro de uma semana pela Itália e só depois lembra de avisar que vai viajar com duas crianças. O assistente **Wayline** precisa adaptar o passeio sem perguntar pelas cidades de novo. Se o cliente interromper um rascunho, a próxima resposta deve levar em conta apenas as trocas concluídas.
+O Wayline é um chat de viagens que ajuda o cliente a montar um roteiro. Imagine que você pediu uma semana na Itália e, enquanto a resposta aparece, lembrou de avisar que vai viajar com duas crianças pequenas.
 
-Você vai colocar o chat no ar, medir quando chega o primeiro trecho de texto, interromper uma resposta e conferir o que a aplicação recupera após uma reconexão. Este repositório contém o lab completo. Os roteiros são exemplos sem consulta a horários reais.
+Você consegue interromper a resposta? O assistente ainda se lembra das cidades que você escolheu? E se a conexão cair antes de o roteiro ficar pronto?
+
+No navegador, vamos medir quanto tempo leva para o primeiro trecho aparecer, interromper uma resposta e reconectar o chat. Depois vamos conferir quais mensagens ficaram disponíveis para a próxima pergunta.
 
 ## Arquitetura e fluxo das mensagens
 
@@ -87,7 +89,9 @@ sequenceDiagram
 ├─ 📄 [`code/chat.py`](code/chat.py) — transmite respostas<br>
 └─ 📄 [`lab.py`](lab.py) — implanta e publica o chat
 
-☁️ **O que será criado** · `lab.py create` — O Cognito cuida do login. O API Gateway oferece rotas HTTP e WebSocket, a Lambda transmite texto e o DynamoDB guarda o estado. A etapa host publica a interface no Amplify.
+☁️ **O que vamos criar na AWS?**
+
+A implantação começa com `lab.py create`. O Cognito cuida do login. O API Gateway oferece rotas HTTP e WebSocket, a Lambda transmite texto e o DynamoDB guarda o estado. A etapa host publica a interface no Amplify.
 
 Entre no console da AWS, selecione **N. Virginia** e abra o **CloudShell** na barra superior. Aguarde o terminal ficar disponível e execute os comandos abaixo.
 

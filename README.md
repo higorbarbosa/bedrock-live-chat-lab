@@ -8,11 +8,13 @@ Streaming has two parts here. Amazon Bedrock delivers pieces of a response to yo
 
 **Intermediate · 30–45 min · us-east-1**
 
-## The use case
+## Meet Wayline
 
-Imagine you work on a travel booking site. A customer asks for a week in Italy, then remembers to mention two young children. Your assistant, **Wayline**, needs to adapt the itinerary without asking for the cities again. If the customer interrupts a draft, the next answer should use only completed exchanges.
+Wayline is a travel chat app that helps customers plan an itinerary. Imagine asking for a week in Italy and remembering, halfway through the reply, that you’ll be traveling with two young children.
 
-You’ll deploy a working chat, measure when the first text arrives, interrupt a response and inspect what survives a reconnect. Everything you need is in this repository. Travel suggestions are synthetic examples with no live timetable lookup.
+Can you interrupt the answer? Will the assistant remember the cities you picked? What happens if the connection drops before the itinerary is ready?
+
+In the browser, you’ll time the first piece of text, interrupt a reply and reconnect the chat. Then you’ll check which messages are still available for the next question.
 
 ## Architecture and message flow
 
@@ -87,7 +89,9 @@ sequenceDiagram
 ├─ 📄 [`code/chat.py`](code/chat.py) — streams replies<br>
 └─ 📄 [`lab.py`](lab.py) — deploys and hosts the chat
 
-☁️ **What gets created** · `lab.py create` — Cognito handles sign-in. API Gateway provides HTTP and WebSocket routes, Lambda streams text and DynamoDB holds state. The host step publishes the UI on Amplify.
+☁️ **What will we create on AWS?**
+
+Deployment starts with `lab.py create`. Cognito handles sign-in. API Gateway provides HTTP and WebSocket routes, Lambda streams text and DynamoDB holds state. The host step publishes the UI on Amplify.
 
 Sign in to the AWS console, choose **N. Virginia** and open **CloudShell** from the top bar. Wait for the prompt and run the commands below.
 
