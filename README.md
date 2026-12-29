@@ -80,11 +80,26 @@ sequenceDiagram
 
 ### 1. Deploy the lab
 
+#### Explore the project
+
+📂 **bedrock-live-chat-lab/**<br>
+├─ 📄 [`code/stack.py`](code/stack.py) — defines both APIs<br>
+├─ 📄 [`code/chat.py`](code/chat.py) — streams replies<br>
+└─ 📄 [`lab.py`](lab.py) — deploys and hosts the chat
+
+☁️ **What gets created** · `lab.py create` — Cognito handles sign-in. API Gateway provides HTTP and WebSocket routes, Lambda streams text and DynamoDB holds state. The host step publishes the UI on Amplify.
+
 Sign in to the AWS console, choose **N. Virginia** and open **CloudShell** from the top bar. Wait for the prompt and run the commands below.
 
 ```bash
 git clone https://github.com/higorbarbosa/bedrock-live-chat-lab.git
 cd bedrock-live-chat-lab
+ls -1
+```
+
+Check that the listing includes `code`. If it’s missing, check your directory with `pwd` before continuing.
+
+```bash
 python3 lab.py create
 ```
 

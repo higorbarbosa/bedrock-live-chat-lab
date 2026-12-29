@@ -80,11 +80,26 @@ sequenceDiagram
 
 ### 1. Crie a infraestrutura
 
+#### Conhecendo a estrutura do projeto
+
+📂 **bedrock-live-chat-lab/**<br>
+├─ 📄 [`code/stack.py`](code/stack.py) — define as duas APIs<br>
+├─ 📄 [`code/chat.py`](code/chat.py) — transmite respostas<br>
+└─ 📄 [`lab.py`](lab.py) — implanta e publica o chat
+
+☁️ **O que será criado** · `lab.py create` — O Cognito cuida do login. O API Gateway oferece rotas HTTP e WebSocket, a Lambda transmite texto e o DynamoDB guarda o estado. A etapa host publica a interface no Amplify.
+
 Entre no console da AWS, selecione **N. Virginia** e abra o **CloudShell** na barra superior. Aguarde o terminal ficar disponível e execute os comandos abaixo.
 
 ```bash
 git clone https://github.com/higorbarbosa/bedrock-live-chat-lab.git
 cd bedrock-live-chat-lab
+ls -1
+```
+
+Confira se a listagem inclui `code`. Se faltar, confira a pasta com `pwd` antes de continuar.
+
+```bash
 python3 lab.py create
 ```
 
